@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VINCE.EXE // Web Design &amp; UI Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Blob Tracking Background Layer -->
+  <div class="blob-stage" aria-hidden="true">
+    <div class="blob blob-1" id="cursor-blob"></div>
+    <div class="blob blob-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Top HUD Bar -->
+  <header class="hud-header">
+    <div class="container hud-inner">
+      <a href="#" class="logo-badge">
+        <span class="status-dot"></span> VINCE_TRIPON // 2026
+      </a>
+      <nav class="hud-nav">
+        <a href="#projects">[01] PROJECTS</a>
+        <a href="#skills">[02] LOADOUT</a>
+        <a href="#contact">[03] SIGNAL</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="glitch-transition" class="glitch-overlay" aria-hidden="true"></div>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="sticker-tag">BSIT-AGD &bull; WEB DESIGNER &amp; UI ARCHITECT</div>
+      <h1 class="glitch" data-text="DESIGNING BOLD WEB INTERFACES.">
+        DESIGNING BOLD WEB INTERFACES.
+      </h1>
+      <p class="hero-sub">
+        4th-year BSIT student at FEU Alabang blending game flow logic, structured data,
+        and expressive front-end layouts.
+      </p>
+      <div class="cta-row">
+        <a href="#projects" class="pop-btn primary">LAUNCH PROJECTS &rarr;</a>
+        <a href="https://www.linkedin.com/in/vince-andy-tripon-469860454" target="_blank" rel="noopener noreferrer" class="pop-btn secondary">LINKEDIN ↗</a>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <span class="index-chip">SYS // 01</span>
+        <h2>FEATURED BUILDS</h2>
+      </div>
+
+      <div class="card-grid">
+        <a href="campus-hub.html" class="pop-card card-link">
+          <div class="card-top">
+            <span class="pill cyan">WEB UI / LAYOUT</span>
+            <span class="card-num">#01</span>
+          </div>
+          <h3>Academic &amp; Campus Hub Concept &rarr;</h3>
+          <p>
+            Responsive multi-section portal interface focused on clear visual hierarchy,
+            scannable navigation, and interactive student resources.
+          </p>
+          <div class="tech-tags">
+            <span>HTML5</span>
+            <span>CSS GRID</span>
+            <span>UI FLOW</span>
+          </div>
+        </a>
+
+        <a href="capstone-flow.html" class="pop-card card-link">
+          <div class="card-top">
+            <span class="pill pink">GAME FLOW / UX</span>
+            <span class="card-num">#02</span>
+          </div>
+          <h3>Capstone Concept &amp; Flow Architecture &rarr;</h3>
+          <p>
+            Interactive case study breaking down core game concept design, state flowcharts,
+            and UI wireframing architecture.
+          </p>
+          <div class="tech-tags">
+            <span>FLOWCHARTS</span>
+            <span>WIREFRAMES</span>
+            <span>CASE STUDY</span>
+          </div>
+        </a>
+
+        <a href="mysql-schema-ui.html" class="pop-card card-link">
+          <div class="card-top">
+            <span class="pill lime">DATA &rarr; UI</span>
+            <span class="card-num">#03</span>
+          </div>
+          <h3>MySQL Schema &amp; Record View UI &rarr;</h3>
+          <p>
+            Clean front-end table and record inspector demonstrating how relational database
+            schemas translate into intuitive user screens.
+          </p>
+          <div class="tech-tags">
+            <span>MYSQL</span>
+            <span>SCHEMA</span>
+            <span>HTML/CSS</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Skills / Loadout -->
+    <section id="skills" class="section">
+      <div class="section-head">
+        <span class="index-chip">SYS // 02</span>
+        <h2>TECH LOADOUT</h2>
+      </div>
+      <div class="loadout-box">
+        <span class="chip">HTML &amp; CSS Architecture</span>
+        <span class="chip">UI &amp; Flowchart Design</span>
+        <span class="chip">MySQL Database Schema</span>
+        <span class="chip">C++ / C# / Python / Java</span>
+        <span class="chip">Linux &amp; Networking</span>
+        <span class="chip">Autodesk Maya &amp; Blender</span>
+        <span class="chip">MS Word, Excel &amp; Workspace</span>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="contact-banner">
+        <div>
+          <span class="sticker-tag dark">OPEN FOR INTERNSHIP</span>
+          <h2>READY TO COLLABORATE?</h2>
+          <p>Para&ntilde;aque City &bull; 639296389678</p>
+        </div>
+        <a href="mailto:triponvindy@gmail.com" class="pop-btn primary">triponvindy@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>VINCE ANDY D. TRIPON // BUILT IN VS CODE</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

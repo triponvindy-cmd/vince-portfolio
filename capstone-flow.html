@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUILD #02 // Capstone Concept &amp; Flow Architecture</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .case-hero {
+      padding: 3.5rem 0 2rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .flow-step {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      box-shadow: 5px 5px 0 var(--cyan);
+      padding: 1.15rem;
+    }
+
+    .flow-num {
+      display: inline-block;
+      background: var(--pink);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border: 1.5px solid var(--border);
+      margin-bottom: 0.6rem;
+    }
+
+    .flow-step h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .flow-step p {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    .metrics-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      box-shadow: 6px 6px 0 var(--lime);
+      padding: 1.4rem;
+    }
+
+    .metrics-list {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+
+    .metrics-list li {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .metrics-list strong {
+      color: var(--lime);
+    }
+  </style>
+</head>
+<body>
+  <div class="blob-stage" aria-hidden="true">
+    <div class="blob blob-1" id="cursor-blob"></div>
+    <div class="blob blob-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="hud-header">
+    <div class="container hud-inner">
+      <a href="index.html" class="logo-badge">
+        <span class="status-dot"></span> VINCE_TRIPON // BUILD_02
+      </a>
+      <nav class="hud-nav">
+        <a href="index.html">[00] HOME</a>
+        <a href="#flow">[01] GAME FLOW</a>
+        <a href="#evaluation">[02] EVALUATION</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="case-hero">
+      <a href="index.html" class="back-link">&larr; BACK TO PORTFOLIO</a>
+      <div class="sticker-tag">PROJECT #02 &bull; CONCEPT, FLOWCHART &amp; EVALUATION</div>
+      <h1 class="glitch" data-text="CAPSTONE CONCEPT &amp; FLOW ARCHITECTURE.">
+        CAPSTONE CONCEPT &amp; FLOW ARCHITECTURE.
+      </h1>
+      <p class="hero-sub">
+        Case study highlighting core game concept design, end-to-end game flow architecture,
+        and structured participant/survey evaluation metrics.
+      </p>
+    </section>
+
+    <section id="flow" class="section">
+      <div class="section-head">
+        <span class="index-chip">SYS // FLOWCHART</span>
+        <h2>GAME FLOW STAGES</h2>
+      </div>
+
+      <div class="flow-grid">
+        <div class="flow-step">
+          <span class="flow-num">STEP 01</span>
+          <h3>Concept &amp; Core Loop</h3>
+          <p>Defined the core game concept, player objectives, and structured gameplay loop.</p>
+        </div>
+
+        <div class="flow-step">
+          <span class="flow-num">STEP 02</span>
+          <h3>Game Flowchart</h3>
+          <p>Mapped screen transitions, decision paths, and state flow before full implementation.</p>
+        </div>
+
+        <div class="flow-step">
+          <span class="flow-num">STEP 03</span>
+          <h3>UI Wireframing</h3>
+          <p>Structured menu hierarchies, HUD layouts, and interactive prompts for clear player readability.</p>
+        </div>
+
+        <div class="flow-step">
+          <span class="flow-num">STEP 04</span>
+          <h3>Usability Iteration</h3>
+          <p>Refined navigation paths and visual feedback based on general playability and flow checks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="metrics-box">
+        <span class="sticker-tag dark">SYSTEM ARCHITECTURE</span>
+        <h2>DESIGN &amp; FLOW HIGHLIGHTS</h2>
+        <ul class="metrics-list">
+          <li><strong>Role:</strong> Game Concept Designer &amp; UI/Flowchart Architect</li>
+          <li><strong>Core Focus:</strong> Structured player progression loops, state diagrams, and intuitive interface hierarchy</li>
+          <li><strong>Design Takeaway:</strong> Mapping user flows early prevents navigation bottlenecks and keeps front-end layouts clean</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+<div id="glitch-transition" class="glitch-overlay" aria-hidden="true"></div>
+
+  <footer class="container footer">
+    <p>VINCE ANDY D. TRIPON // PROJECT #02 CAPSTONE CASE STUDY</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

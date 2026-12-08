@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUILD #03 // MySQL Schema &amp; Record View UI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .case-hero {
+      padding: 3.5rem 0 2rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .schema-panel {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      box-shadow: 6px 6px 0 var(--lime);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .schema-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+    }
+
+    .schema-select {
+      background: #0b0c14;
+      color: var(--text);
+      border: 2px solid var(--border);
+      padding: 0.45rem 0.75rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background: #0b0c14;
+      color: var(--cyan);
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .sql-note {
+      background: #0b0c14;
+      border: 2px solid var(--border);
+      box-shadow: 5px 5px 0 var(--pink);
+      padding: 1.2rem;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .sql-note strong {
+      color: var(--lime);
+    }
+  </style>
+</head>
+<body>
+  <div class="blob-stage" aria-hidden="true">
+    <div class="blob blob-1" id="cursor-blob"></div>
+    <div class="blob blob-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+<div id="glitch-transition" class="glitch-overlay" aria-hidden="true"></div>
+
+  <header class="hud-header">
+    <div class="container hud-inner">
+      <a href="index.html" class="logo-badge">
+        <span class="status-dot"></span> VINCE_TRIPON // BUILD_03
+      </a>
+      <nav class="hud-nav">
+        <a href="index.html">[00] HOME</a>
+        <a href="#records">[01] RECORD UI</a>
+        <a href="#schema-notes">[02] SCHEMA NOTES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="case-hero">
+      <a href="index.html" class="back-link">&larr; BACK TO PORTFOLIO</a>
+      <div class="sticker-tag">PROJECT #03 &bull; MYSQL SCHEMA &amp; DATA UI</div>
+      <h1 class="glitch" data-text="MYSQL SCHEMA &amp; RECORD VIEW UI.">
+        MYSQL SCHEMA &amp; RECORD VIEW UI.
+      </h1>
+      <p class="hero-sub">
+        Front-end table and record inspection layout illustrating how structured MySQL
+        schema tables and keys translate into clean, readable web screens.
+      </p>
+    </section>
+
+    <section id="records" class="section">
+      <div class="section-head">
+        <span class="index-chip">DB // RECORD INSPECTOR</span>
+        <h2>SAMPLE SCHEMA TABLE VIEW</h2>
+      </div>
+
+      <div class="schema-panel">
+        <div class="schema-toolbar">
+          <strong>Table: `project_records` (Sample Structure)</strong>
+          <label>
+            Filter Status:
+            <select id="status-filter" class="schema-select">
+              <option value="ALL">ALL</option>
+              <option value="VERIFIED">VERIFIED</option>
+              <option value="DRAFT">DRAFT</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>record_id (PK)</th>
+                <th>entity_name</th>
+                <th>field_type</th>
+                <th>status</th>
+              </tr>
+            </thead>
+            <tbody id="record-tbody">
+              <tr data-status="VERIFIED">
+                <td>101</td>
+                <td>users_table</td>
+                <td>INT / VARCHAR</td>
+                <td>VERIFIED</td>
+              </tr>
+              <tr data-status="VERIFIED">
+                <td>102</td>
+                <td>submissions_table</td>
+                <td>FOREIGN KEY / DATE</td>
+                <td>VERIFIED</td>
+              </tr>
+              <tr data-status="DRAFT">
+                <td>103</td>
+                <td>audit_logs_table</td>
+                <td>TIMESTAMP / TEXT</td>
+                <td>DRAFT</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="schema-notes" class="section">
+      <div class="sql-note">
+        <strong>Schema-to-UI Design Notes:</strong> Completed assigned MySQL database schema work using structured tables, primary/foreign key relationships, and clear field naming so front-end views stay organized and easy to scan. Replace the sample rows above with your actual schema table names if you want to showcase exact professor-assigned structures.
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>VINCE ANDY D. TRIPON // PROJECT #03 MYSQL SCHEMA UI</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const statusFilter = document.getElementById("status-filter");
+    const rows = document.querySelectorAll("#record-tbody tr");
+
+    statusFilter.addEventListener("change", () => {
+      const selected = statusFilter.value;
+      rows.forEach((row) => {
+        const matches = selected === "ALL" || row.dataset.status === selected;
+        row.style.display = matches ? "table-row" : "none";
+      });
+    });
+  </script>
+</body>
+</html>

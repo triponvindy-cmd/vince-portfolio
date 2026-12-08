@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUILD #01 // Academic &amp; Campus Hub Concept</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .case-hero {
+      padding: 3.5rem 0 2rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .hub-panel {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      box-shadow: 6px 6px 0 var(--pink);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hub-tabs {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .hub-tab {
+      background: #0b0c14;
+      color: var(--text);
+      border: 2px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .hub-tab.active {
+      background: var(--lime);
+      color: #0b0c14;
+      box-shadow: 3px 3px 0 var(--cyan);
+    }
+
+    .hub-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .hub-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.9rem 1rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hub-item strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .hub-item span {
+      color: #cbd5e1;
+      font-size: 0.88rem;
+    }
+
+    .badge-tag {
+      background: var(--cyan);
+      color: #0b0c14;
+      font-weight: 900;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.55rem;
+      border: 1.5px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="blob-stage" aria-hidden="true">
+    <div class="blob blob-1" id="cursor-blob"></div>
+    <div class="blob blob-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div id="glitch-transition" class="glitch-overlay" aria-hidden="true"></div>
+
+  <header class="hud-header">
+    <div class="container hud-inner">
+      <a href="index.html" class="logo-badge">
+        <span class="status-dot"></span> VINCE_TRIPON // BUILD_01
+      </a>
+      <nav class="hud-nav">
+        <a href="index.html">[00] HOME</a>
+        <a href="#overview">[01] OVERVIEW</a>
+        <a href="#preview">[02] UI PREVIEW</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="overview" class="case-hero">
+      <a href="index.html" class="back-link">&larr; BACK TO PORTFOLIO</a>
+      <div class="sticker-tag">PROJECT #01 &bull; WEB DESIGN &amp; UI LAYOUT</div>
+      <h1 class="glitch" data-text="ACADEMIC &amp; CAMPUS HUB CONCEPT.">
+        ACADEMIC &amp; CAMPUS HUB CONCEPT.
+      </h1>
+      <p class="hero-sub">
+        A structured student hub layout designed for quick access to internship resources,
+        academic schedules, and campus announcements with clear visual hierarchy.
+      </p>
+    </section>
+
+    <section id="preview" class="section">
+      <div class="section-head">
+        <span class="index-chip">UI // LIVE MOCKUP</span>
+        <h2>INTERACTIVE HUB VIEW</h2>
+      </div>
+
+      <div class="hub-panel">
+        <div class="hub-tabs" role="tablist">
+          <button class="hub-tab active" data-filter="all" type="button">ALL ITEMS</button>
+          <button class="hub-tab" data-filter="internship" type="button">INTERNSHIP</button>
+          <button class="hub-tab" data-filter="academic" type="button">ACADEMICS</button>
+          <button class="hub-tab" data-filter="events" type="button">EVENTS</button>
+        </div>
+
+        <ul class="hub-list" id="hub-list">
+          <li class="hub-item" data-category="internship">
+            <div>
+              <strong>Web Designer Internship Checklist &amp; Requirements</strong>
+              <span>Resume, Letter of Intent, Portfolio Link &amp; Endorsement Status</span>
+            </div>
+            <span class="badge-tag">INTERNSHIP</span>
+          </li>
+
+          <li class="hub-item" data-category="academic">
+            <div>
+              <strong>BSIT-AGD Course &amp; Lab Schedule Board</strong>
+              <span>Room assignments, lab blocks, and term milestones at a glance</span>
+            </div>
+            <span class="badge-tag">ACADEMICS</span>
+          </li>
+
+          <li class="hub-item" data-category="events">
+            <div>
+              <strong>Tech &amp; Design Showcase Directory</strong>
+              <span>Project highlights, flow diagrams, and student presentation slots</span>
+            </div>
+            <span class="badge-tag">EVENTS</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>VINCE ANDY D. TRIPON // PROJECT #01 WEB DESIGN CONCEPT</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const tabs = document.querySelectorAll(".hub-tab");
+    const items = document.querySelectorAll(".hub-item");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        const filter = tab.dataset.filter;
+        items.forEach((item) => {
+          const matches = filter === "all" || item.dataset.category === filter;
+          item.style.display = matches ? "flex" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
